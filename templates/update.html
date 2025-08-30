@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>更新个人信息</title>
+    <!-- Bootstrap 5 CSS via jsDelivr -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .update-container {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 35px;
+            width: 100%;
+            max-width: 600px;
+        }
+        .update-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .form-icon {
+            font-size: 4rem;
+            color: #4e73df;
+            margin-bottom: 15px;
+        }
+        .form-control {
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s;
+        }
+        .form-control:focus {
+            border-color: #4e73df;
+            box-shadow: 0 0 0 0.25rem rgba(78, 115, 223, 0.25);
+        }
+        .input-group-text {
+            background-color: white;
+            border: 2px solid #e0e0e0;
+            border-right: none;
+            border-radius: 8px 0 0 8px;
+        }
+        .btn-update {
+            background: linear-gradient(135deg, #4e73df, #7a8ee0);
+            border: none;
+            padding: 12px;
+            font-weight: 600;
+            border-radius: 8px;
+            width: 100%;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+        .btn-update:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(78, 115, 223, 0.4);
+        }
+        .file-input {
+            margin: 15px 0;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .update-container {
+            animation: fadeIn 0.5s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="update-container">
+        <div class="update-header">
+            <i class="bi bi-person-gear form-icon"></i>
+            <h2>更新个人信息</h2>
+            <p class="text-muted">请更新您的个人信息</p>
+        </div>
+
+        <form action="/update" method="post" enctype="multipart/form-data">
+            <div class="mb-3">
+                <label for="name" class="form-label">姓名</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-person"></i></span>
+                    <input type="text" class="form-control" id="name" name="name" placeholder="请输入您的姓名">
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="password" class="form-label">密码</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                    <input type="password" class="form-control" id="password" name="password" placeholder="请输入新密码">
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="contact" class="form-label">联系方式</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-telephone"></i></span>
+                    <input type="text" class="form-control" id="contact" name="contact" placeholder="请输入您的联系方式">
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="birth" class="form-label">生日</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-calendar"></i></span>
+                    <input type="text" class="form-control" id="birth" name="birth" placeholder="请输入您的生日">
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="intro" class="form-label">自我介绍</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-chat"></i></span>
+                    <input type="text" class="form-control" id="intro" name="intro" placeholder="请介绍一下自己">
+                </div>
+            </div>
+
+
+            <button type="submit" class="btn btn-update">更新信息</button>
+        </form>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle with Popper via jsDelivr -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

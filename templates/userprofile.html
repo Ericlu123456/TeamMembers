@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{user.name}} - 用户详情</title>
+    <!-- Bootstrap 5 CSS via jsDelivr -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+        }
+        .profile-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+        .profile-header {
+            background: linear-gradient(135deg, #4e73df 0%, #7a8ee0 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            margin: 0 auto 20px;
+            background-color: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            color: #4e73df;
+        }
+        .profile-body {
+            padding: 30px;
+        }
+        .info-item {
+            display: flex;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #f0f5ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            color: #4e73df;
+            font-size: 1.5rem;
+        }
+        .info-content {
+            flex: 1;
+        }
+        .info-label {
+            font-weight: 600;
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        .info-value {
+            font-size: 1.1rem;
+            color: #343a40;
+        }
+        .intro-value {
+            line-height: 1.6;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+        .back-button {
+            margin-top: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-container">
+        <div class="profile-header">
+            <div class="profile-avatar">
+                <i class="bi bi-person-circle"></i>
+            </div>
+            <h1>{{user.name}}</h1>
+        </div>
+
+        <div class="profile-body">
+            <div class="info-item">
+                <div class="info-icon">
+                    <i class="bi bi-person"></i>
+                </div>
+                <div class="info-content">
+                    <div class="info-label">姓名</div>
+                    <div class="info-value">{{user.name}}</div>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">
+                    <i class="bi bi-calendar"></i>
+                </div>
+                <div class="info-content">
+                    <div class="info-label">生日</div>
+                    <div class="info-value">{{user.birth}}</div>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">
+                    <i class="bi bi-telephone"></i>
+                </div>
+                <div class="info-content">
+                    <div class="info-label">联系方式</div>
+                    <div class="info-value">{{user.contact}}</div>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">
+                    <i class="bi bi-chat"></i>
+                </div>
+                <div class="info-content">
+                    <div class="info-label">个人简介</div>
+                    <div class="info-value">
+                        <div class="intro-value">{{user.intro}}</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="back-button">
+                <a href="javascript:history.back()" class="btn btn-outline-primary">
+                    <i class="bi bi-arrow-left"></i> 返回
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle with Popper via jsDelivr -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
