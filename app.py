@@ -52,6 +52,11 @@ class user:
         privconn.commit()
         privconn.close()
 
+def validationcheck(s):
+    for x in s:
+        if (x == '<') | (x== '>'):
+            return False
+    return True
 @app.route('/')
 def hello_world():  # put application's code here
     return render_template("index.html")
@@ -63,7 +68,11 @@ def register():
     elif request.method == 'POST':
         id=request.form['id']
         password=request.form['password']
+        if((validationcheck(password)==False)|(validationcheck(id)==False)): return "invalid character found!"
         newuser=user(id,"","","","")
+        newuser.fetchfromdatabase()
+        if(newuser.password != ""):
+            return "account is already registered!"
         newuser.passwords(password)
         newuser.addtodatabase()
         return "success"
@@ -81,6 +90,7 @@ def update():
         contact = request.form['contact']
         intro = request.form['intro']
         birth = request.form['birth']
+        if ((validationcheck(password) == False) | (validationcheck(name) == False) | (validationcheck(contact) == False)| (validationcheck(intro) == False)| (validationcheck(birth) == False) ): return "invalid character found!"
         newuser=user(id, name,  birth, contact, intro)
         newuser.passwords(password)
         newuser.changeprofile()
